@@ -1,0 +1,271 @@
+/* Import Poppins font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #E8F5E9 0%, #F3E5F5 50%, #FEFAFF 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar for BOHBOOverse theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8FC;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FFB6E5 0%, #D7B4FF 100%);
+  border-radius: 10px;
+  border: 2px solid #FFF8FC;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF9ECD 0%, #C9A0F0 100%);
+}
+
+/* Wallet adapter button styling override */
+.wallet-adapter-button {
+  background: linear-gradient(135deg, #FFB6E5 0%, #D7B4FF 100%) !important;
+  border-radius: 1rem !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 1.5rem !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(255, 182, 229, 0.3) !important;
+}
+
+.wallet-adapter-button:not([disabled]):hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 8px 24px rgba(255, 182, 229, 0.5) !important;
+}
+
+.wallet-adapter-button-trigger {
+  background: linear-gradient(135deg, #FFB6E5 0%, #D7B4FF 100%) !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background: rgba(45, 27, 56, 0.7) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.wallet-adapter-modal {
+  background: #FEFAFF !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 20px 60px rgba(45, 27, 56, 0.3) !important;
+  border: 2px solid rgba(255, 182, 229, 0.3) !important;
+}
+
+.wallet-adapter-modal-title {
+  color: #2D1B38 !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* File upload drag and drop styling */
+.file-upload-area {
+  border: 2px dashed #D7B4FF;
+  transition: all 0.3s ease;
+}
+
+.file-upload-area.drag-active {
+  border-color: #FFB6E5;
+  background: rgba(255, 182, 229, 0.1);
+  transform: scale(1.02);
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, #FFB6E5 0%, #D7B4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Button glow animation */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 4px 24px rgba(255, 182, 229, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 32px rgba(255, 182, 229, 0.6);
+  }
+}
+
+.btn-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Success confetti animation */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  animation: confetti-fall 3s ease-out infinite;
+}
+
+/* Floating animation for icons */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Progress bar animation */
+@keyframes progress-shine {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.progress-bar-animated {
+  background: linear-gradient(
+    90deg,
+    #FFB6E5 0%,
+    #FF9ECD 25%,
+    #FFB6E5 50%,
+    #FF9ECD 75%,
+    #FFB6E5 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-shine 2s linear infinite;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse effect for success */
+@keyframes pulse-success {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.pulse-success {
+  animation: pulse-success 2s ease-in-out infinite;
+}
+
+/* Mobile responsive tweaks */
+@media (max-width: 640px) {
+  .wallet-adapter-button {
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Selection color */
+::selection {
+  background: #FFB6E5;
+  color: #2D1B38;
+}
+
+::-moz-selection {
+  background: #FFB6E5;
+  color: #2D1B38;
+}
+
+/* Focus styles */
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid #FFB6E5;
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Link hover effect */
+a {
+  color: #D7B4FF;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #FFB6E5;
+}
+
+/* Table styling */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th, td {
+  border-bottom: 1px solid rgba(215, 180, 255, 0.2);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Toast notification positioning */
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+}
